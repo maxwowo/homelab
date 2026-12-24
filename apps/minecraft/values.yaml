@@ -35,8 +35,14 @@ extraEnv:
   MODRINTH_MODPACK: "prominence-2-fabric"
   MODRINTH_VERSION: "v4.3.0"
   # Chipped declares a hard dependency on Athena, which the pack marks client-only.
-  MODRINTH_FORCE_INCLUDE_FILES: "athena-fabric-1.20.1-3.1.2.jar"
-  MODRINTH_FORCE_SYNCHRONIZE: "true"
+  MODRINTH_FORCE_INCLUDE_FILES: "athena-fabric"
+
+# Clear the pause marker left by the backup-termination preStop hook on pod restarts.
+lifecycle:
+  postStart:
+    - /bin/rm
+    - -f
+    - /data/.paused
 
 persistence:
   storageClass: "local-path"
@@ -47,10 +53,10 @@ persistence:
 resources:
   requests:
     cpu: "2"
-    memory: "8Gi"
+    memory: "9Gi"
   limits:
     cpu: "4"
-    memory: "11Gi"
+    memory: "12Gi"
 
 startupProbe:
   enabled: true
