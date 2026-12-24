@@ -1,12 +1,12 @@
 image:
   repository: itzg/minecraft-server
-  tag: java25
+  tag: java17
   pullPolicy: IfNotPresent
 
 minecraftServer:
   eula: "TRUE"
-  type: "FABRIC"
-  version: "26.3"
+  type: "MODRINTH"
+  version: "1.20.1"
   difficulty: normal
   gameMode: survival
   onlineMode: default
@@ -17,18 +17,7 @@ minecraftServer:
   motd: "I come now"
   spawnProtection: 0
   viewDistance: 10
-  # Server-side performance mods; `?` skips a mod if no compatible release exists.
-  modrinth:
-    projects:
-      - "fabric-api"
-      - "lithium?"
-      - "ferrite-core?"
-      - "krypton?"
-      - "alternate-current?"
-      - "clumps?"
-    downloadDependencies: required
-    allowedVersionType: release
-  memory: "4G"
+  memory: "8G"
   serviceType: "LoadBalancer"
   servicePort: 25565
   rcon:
@@ -41,6 +30,10 @@ minecraftServer:
 extraEnv:
   ENFORCE_WHITELIST: "true"
   USE_AIKAR_FLAGS: "true"
+  ALLOW_FLIGHT: "true"
+  # Prominence II: Hasturian Era (Fabric 1.20.1)
+  MODRINTH_MODPACK: "prominence-2-fabric"
+  MODRINTH_VERSION: "v4.3.0"
 
 persistence:
   storageClass: "local-path"
@@ -51,14 +44,14 @@ persistence:
 resources:
   requests:
     cpu: "2"
-    memory: "5Gi"
+    memory: "8Gi"
   limits:
     cpu: "4"
-    memory: "7Gi"
+    memory: "11Gi"
 
 startupProbe:
   enabled: true
-  failureThreshold: 60
+  failureThreshold: 180
   periodSeconds: 10
 
 terminationGracePeriodSeconds: 180
