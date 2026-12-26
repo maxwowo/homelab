@@ -5,7 +5,7 @@ image:
 
 minecraftServer:
   eula: "TRUE"
-  type: "AUTO_CURSEFORGE"
+  type: "MODRINTH"
   version: "1.20.1"
   difficulty: normal
   gameMode: survival
@@ -26,21 +26,14 @@ minecraftServer:
     existingSecret: "minecraft-rcon"
     secretKey: "rcon-password"
     serviceType: "ClusterIP"
-  # Prominence II: Hasturian Era (Fabric 1.20.1)
-  autoCurseForge:
-    # Leave blank to use the CurseForge API key bundled with the Java 17+ image.
-    apiKey:
-      key: ""
-    # Pin the v4.3.0 client modpack file (the server pack lacks the manifest).
-    pageUrl: "https://www.curseforge.com/minecraft/modpacks/prominence-2-hasturian-era/files/10527489"
-    # Chipped declares a hard dependency on Athena, which the pack marks client-only.
-    includeMods:
-      - "841890"
 
 extraEnv:
   ENFORCE_WHITELIST: "true"
   USE_AIKAR_FLAGS: "true"
   ALLOW_FLIGHT: "true"
+  # Homestead (Fabric 1.20.1)
+  MODRINTH_MODPACK: "homestead"
+  MODRINTH_VERSION: "2.0.2"
 
 # Clear the pause marker left by the backup-termination preStop hook on pod restarts.
 lifecycle:
