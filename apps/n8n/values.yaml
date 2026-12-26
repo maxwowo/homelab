@@ -6,14 +6,13 @@ secretRefs:
 
 database:
   type: sqlite
-  useExternal: false
 
 redis:
   enabled: false
 
 persistence:
   enabled: true
-  storageClass: "local-path"
+  storageClassName: "local-path"
   size: 5Gi
 
 ingress:
